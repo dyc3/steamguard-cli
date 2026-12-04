@@ -30,6 +30,28 @@ sudo mv ./steamguard /usr/local/bin
 ```
 3. You should now be able to run `steamguard` by typing `steamguard --help` and pressing enter.
 
+## macOS
+
+Download the binary for your Mac from the [releases page][releases].
+
+- Apple Silicon: `steamguard-macos-aarch64`
+- Intel: `steamguard-macos-x86_64`
+
+In Terminal, change to the directory containing the download, make it executable, and run it. On an Intel Mac, use `steamguard-macos-x86_64` in both commands.
+
+```bash
+chmod +x ./steamguard-macos-aarch64
+./steamguard-macos-aarch64 --help
+```
+
+If macOS says it can't verify the binary, dismiss the alert and follow the steps below to allow it to run.
+
+1. Open **System Settings → Privacy & Security** and scroll down to **Security**. On macOS Monterey and earlier, use **System Preferences → Security & Privacy → General**.
+2. Click **Open Anyway** next to the warning for the file you just tried to run. Confirm the prompt and authenticate if asked.
+3. Run the `--help` command again in Terminal.
+
+See the [Mac User Guide][apple-gatekeeper] for details.
+
 # Importing existing maFiles from Steam Desktop Authenticator
 
 If you have used [Steam Desktop Authenticator][SDA] before, you can use your existing maFiles into steamguard-cli, and they will be automatically upgraded for use with steamguard-cli.
@@ -52,4 +74,5 @@ steamguard import --files <path to maFile>
 ```
 
 [SDA]: https://github.com/Jessecar96/SteamDesktopAuthenticator
-[releases]: http://github.com/dyc3/steamguard-cli/releases
+[releases]: https://github.com/dyc3/steamguard-cli/releases
+[apple-gatekeeper]: https://support.apple.com/guide/mac-help/mh40617/mac
