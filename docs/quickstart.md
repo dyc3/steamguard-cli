@@ -37,18 +37,19 @@ Download the binary for your Mac from the [releases page][releases].
 - Apple Silicon: `steamguard-macos-aarch64`
 - Intel: `steamguard-macos-x86_64`
 
-In Terminal, change to the directory containing the download, make it executable, and run it. On an Intel Mac, use `steamguard-macos-x86_64` in both commands.
+In Terminal, change to the directory containing the download and install it as `steamguard` in `/usr/local/bin`, which is on the default macOS `PATH`. On an Intel Mac, replace `steamguard-macos-aarch64` with `steamguard-macos-x86_64`.
 
 ```bash
-chmod +x ./steamguard-macos-aarch64
-./steamguard-macos-aarch64 --help
+sudo mkdir -p /usr/local/bin
+sudo install -m 755 ./steamguard-macos-aarch64 /usr/local/bin/steamguard
+steamguard --help
 ```
 
 If macOS says it can't verify the binary, dismiss the alert and follow the steps below to allow it to run.
 
 1. Open **System Settings → Privacy & Security** and scroll down to **Security**. On macOS Monterey and earlier, use **System Preferences → Security & Privacy → General**.
 2. Click **Open Anyway** next to the warning for the file you just tried to run. Confirm the prompt and authenticate if asked.
-3. Run the `--help` command again in Terminal.
+3. Run `steamguard --help` again in Terminal.
 
 See the [Mac User Guide][apple-gatekeeper] for details.
 
@@ -60,6 +61,8 @@ If you have used [Steam Desktop Authenticator][SDA] before, you can use your exi
 2. Place your `maFiles` folder in the following directory:
 	- Linux:
 		- `~/.config/steamguard-cli/maFiles/`
+	- macOS:
+		- `~/Library/Application Support/steamguard-cli/maFiles/`
 	- Windows:
 		- `%APPDATA%\steamguard-cli\maFiles\`
 3. Run `steamguard` from your terminal.

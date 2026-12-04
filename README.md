@@ -53,6 +53,10 @@ Linux:
 - `~/.config/steamguard-cli/maFiles/`
 - `~/maFiles/`
 
+macOS:
+- `~/Library/Application Support/steamguard-cli/maFiles/`
+- `~/maFiles/`
+
 Windows:
 - `%APPDATA%\steamguard-cli\maFiles\`
 - `%USERPROFILE%\maFiles\`
