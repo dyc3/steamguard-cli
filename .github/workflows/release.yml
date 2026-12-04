@@ -49,6 +49,18 @@ jobs:
             artifact: steamguard-windows-x86_64.exe
             binary: steamguard.exe
             use-cross: false
+          - name: macos-arm64
+            os: macos-15
+            target: aarch64-apple-darwin
+            artifact: steamguard-macos-aarch64
+            binary: steamguard
+            use-cross: false
+          - name: macos-x86_64
+            os: macos-15-intel
+            target: x86_64-apple-darwin
+            artifact: steamguard-macos-x86_64
+            binary: steamguard
+            use-cross: false
 
     steps:
       - uses: actions/checkout@v4
@@ -78,6 +90,10 @@ jobs:
         run: |
           mkdir -p dist
           cp "target/${{ matrix.target }}/release/${{ matrix.binary }}" "dist/${{ matrix.artifact }}"
+
+      - name: Smoke test macOS binary
+        if: runner.os == 'macOS'
+        run: "./dist/${{ matrix.artifact }} --version"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
